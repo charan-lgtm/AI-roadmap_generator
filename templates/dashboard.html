@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            Dashboard
+        </title>
+        <style>
+    body{
+        font-family: Arial, sans-serif;
+        background: #0f172a;
+        color: white;
+        margin: 0;
+        padding: 20px;
+    }
+
+    .container{
+        max-width: 900px;
+        margin: auto;
+    }
+
+    .card{
+        background: #1e293b;
+        padding: 20px;
+        border-radius: 12px;
+        margin-bottom: 20px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    h1,h2,h3{
+        margin: 10px 0;
+    }
+
+    .progress-box{
+        background: #334155;
+        border-radius: 10px;
+        overflow: hidden;
+        height: 25px;
+        margin-bottom: 20px;
+    }
+
+    .progress-bar{
+        background: #22c55e;
+        height: 100%;
+        
+        text-align: center;
+        line-height: 25px;
+        font-weight: bold;
+    }
+
+    .task{
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    transition: 0.3s;
+}
+
+.task:hover{
+    transform: translateY(-3px);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.4);
+}
+    .done{
+        color: #22c55e;
+        font-weight: bold;
+    }
+
+    .not-done{
+        color: #ef4444;
+        font-weight: bold;
+    }
+
+    a{
+        text-decoration: none;
+        background: #3b82f6;
+        color: white;
+        padding: 8px 14px;
+        border-radius: 8px;
+        transition: 0.3s;
+    }
+
+    a:hover{
+        background: #2563eb;
+    }
+    .progress-bar{
+    background: #22c55e;
+    height: 100%;
+    text-align: center;
+    line-height: 25px;
+    font-weight: bold;
+}
+</style>
+    </head>
+
+
+
+
+<body>
+
+<div class="container">
+
+    <div class="card">
+        <h1>Your AI Roadmap</h1>
+
+        <h2>Goal: {{ roadmap.goal }}</h2>
+        <h3>Skill Level: {{ roadmap.skill_level }}</h3>
+        <h3>Study Time: {{ roadmap.study_time }}</h3>
+        <h3>Duration: {{ roadmap.duration }}</h3>
+    </div>
+
+    <div class="card">
+        <h3>Progress: {{ progress }}%</h3>
+
+        <div class="progress-box">
+            <div class="progress-bar" id="progressBar">
+    {{ progress }}%
+</div>
+
+<script>
+    document.getElementById("progressBar").style.width = "{{ progress }}%";
+</script>
+
+        </div>
+    </div>
+
+    <h2>Your Tasks</h2>
+
+    {% for task in tasks %}
+
+    <div class="task">
+
+        <div>
+            <h3>{{ task.week }}</h3>
+            <p>{{ task.title }}</p>
+        </div>
+    
+
+        <div>
+
+            {% if task.completed %}
+                <span class="done">✔ Done</span>
+            {% else %}
+                <span class="not-done">❌ Not Done</span>
+
+                <a href="/complete/{{ task.id }}">
+                    Mark Complete
+                </a>
+            {% endif %}
+
+        </div>
+    </div>
+    
+
+    {% endfor %}
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>
+        Roadmap Generator
+    </title>
+
+    <style>
+
+        body{
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container{
+            background: #1e293b;
+            padding: 40px;
+            border-radius: 16px;
+            width: 500px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+            text-align: center;
+        }
+
+        h1{
+            margin-bottom: 25px;
+            color: #f8fafc;
+        }
+
+        textarea{
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            resize: none;
+            font-size: 15px;
+            outline: none;
+            background: #334155;
+            color: white;
+            box-sizing: border-box;
+        }
+
+        textarea::placeholder{
+            color: #cbd5e1;
+        }
+
+        .btn-group{
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        button{
+            border: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 15px;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+
+        .generate-btn{
+            background: #3b82f6;
+            color: white;
+        }
+
+        .generate-btn:hover{
+            background: #2563eb;
+        }
+
+        .history-btn{
+            background: #22c55e;
+            color: white;
+        }
+
+        .history-btn:hover{
+            background: #16a34a;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>AI Roadmap Generator</h1>
+
+        <form action="/roadmap_generator" method="POST">
+
+            <textarea
+                name="about"
+                rows="6"
+                placeholder="1. Career Goal
+
+2. Skill Level
+
+3. Daily Study Time
+
+4. Duration"
+                required
+            ></textarea>
+
+            <div class="btn-group">
+
+                <button
+                    type="submit"
+                    class="generate-btn"
+                >
+                    Generate Roadmap
+                </button>
+
+                <button
+                    type="button"
+                    class="history-btn"
+                    onclick="window.location.href='/history'"
+                >
+                    Previous Chats
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</body>
+
+</html>
